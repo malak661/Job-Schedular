@@ -1,0 +1,10 @@
+build/
+.vscode/
+*.exe
+*.obj
+*.o
+*.dll
+*.pdb
+*.lib
+*.ilk
+*.json.bak
