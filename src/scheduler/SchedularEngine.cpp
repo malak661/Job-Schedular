@@ -1,4 +1,5 @@
 #include "scheduler/SchedulerEngine.h"
+#include "scheduler/CronParser.h"
 #include <iostream>
 #include <chrono>
 #include <cstdlib>   // system()
@@ -15,7 +16,7 @@ SchedulerEngine::~SchedulerEngine() {
 // ── Lifecycle ─────────────────────────────────────────────────────────────────
 
 void SchedulerEngine::start() {
-    if (running_.load()) return;    // already running
+    if (running_.load()) return;
     running_.store(true);
     schedulerThread_ = std::thread([this] { schedulerLoop(); });
     std::cout << "[SchedulerEngine] Started.\n";
@@ -46,8 +47,6 @@ bool SchedulerEngine::removeJob(const std::string& id) {
     std::lock_guard<std::mutex> lock(jobsMutex_);
     auto it = jobs_.find(id);
     if (it == jobs_.end()) return false;
-
-    // Mark cancelled so any in-flight run knows not to reschedule
     it->second.status = JobStatus::CANCELLED;
     jobs_.erase(it);
     std::cout << "[SchedulerEngine] Removed job: " << id << "\n";
@@ -58,8 +57,7 @@ bool SchedulerEngine::pauseJob(const std::string& id) {
     std::lock_guard<std::mutex> lock(jobsMutex_);
     auto it = jobs_.find(id);
     if (it == jobs_.end()) return false;
-    if (it->second.status == JobStatus::RUNNING) return false;  // can't pause mid-run
-
+    if (it->second.status == JobStatus::RUNNING) return false;
     it->second.status = JobStatus::PAUSED;
     std::cout << "[SchedulerEngine] Paused job: " << id << "\n";
     return true;
@@ -70,7 +68,6 @@ bool SchedulerEngine::resumeJob(const std::string& id) {
     auto it = jobs_.find(id);
     if (it == jobs_.end()) return false;
     if (it->second.status != JobStatus::PAUSED) return false;
-
     it->second.status = JobStatus::ACTIVE;
     std::cout << "[SchedulerEngine] Resumed job: " << id << "\n";
     return true;
@@ -94,7 +91,7 @@ std::vector<Job> SchedulerEngine::listJobs() const {
     return result;
 }
 
-// ── Scheduler loop (runs every second) ───────────────────────────────────────
+// ── Scheduler loop ────────────────────────────────────────────────────────────
 
 void SchedulerEngine::schedulerLoop() {
     while (running_.load()) {
@@ -112,3 +109,4 @@ void SchedulerEngine::schedulerLoop() {
 
 // ── Job execution ─────────────────────────────────────────────────────────────
 
+     // this function should handle // ── Failure / retry logic ─────────────────────────
