@@ -1,0 +1,1 @@
+﻿{"name":"WindowsTick","scheduleType":"interval","intervalSeconds":5,"command":"cmd.exe /c echo TaskExecuted"}

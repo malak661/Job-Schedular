@@ -1,0 +1,1 @@
+﻿{"name":"CronTask","scheduleType":"cron","cronExpression":"*/2 * * * *","command":"cmd.exe /c echo CronExecuted"}

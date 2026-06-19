@@ -1,0 +1,1 @@
+﻿{"name":"OneTimeTask","scheduleType":"one_time","startTime":"2026-06-18 19:35:00","command":"cmd.exe /c echo OneTimeExecuted"}

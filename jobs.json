@@ -1,0 +1,47 @@
+[
+    {
+        "command": "cmd.exe /c echo TaskExecuted",
+        "cronExpression": "",
+        "id": "92aef2d9-ed04-4af4-82a0-a62bd3b5d4b3",
+        "intervalSeconds": 5,
+        "name": "WindowsTick",
+        "nextRunTime": 1781814271,
+        "retryCount": 0,
+        "retryPolicy": {
+            "maxRetries": 0,
+            "retryDelaySec": 5
+        },
+        "scheduleType": "interval",
+        "status": "active"
+    },
+    {
+        "command": "cmd.exe /c echo OneTimeExecuted",
+        "cronExpression": "",
+        "id": "0ad03bb7-40b1-4748-bb63-e63354fb9cbd",
+        "intervalSeconds": 0,
+        "name": "OneTimeTask",
+        "nextRunTime": 1781800314,
+        "retryCount": 0,
+        "retryPolicy": {
+            "maxRetries": 0,
+            "retryDelaySec": 5
+        },
+        "scheduleType": "one_time",
+        "status": "completed"
+    },
+    {
+        "command": "cmd.exe /c echo CronExecuted",
+        "cronExpression": "*/2 * * * *",
+        "id": "50568c3d-6f72-478b-98f0-573f274e5ab3",
+        "intervalSeconds": 0,
+        "name": "CronTask",
+        "nextRunTime": 1781814360,
+        "retryCount": 0,
+        "retryPolicy": {
+            "maxRetries": 0,
+            "retryDelaySec": 5
+        },
+        "scheduleType": "cron",
+        "status": "active"
+    }
+]

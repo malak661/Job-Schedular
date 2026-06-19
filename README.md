@@ -10,8 +10,3 @@ A Cron-like task scheduler service written in C++.
 - Retry policies
 - Persistence
 - Thread pool execution
-
-## Team
-
-- Malak
-- Kholoud
